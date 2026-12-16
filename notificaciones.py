@@ -24,3 +24,11 @@ class NotificacionFactory:
         if tipo not in cls.tipos:
             raise ValueError(f"Tipo no soportado: {tipo}")
         return cls.tipos[tipo]()
+
+
+class Telegram(Notificacion):
+    def enviar(self, mensaje):
+        return f"Telegram enviado (simulado): {mensaje}"
+
+
+NotificacionFactory.tipos["telegram"] = Telegram
